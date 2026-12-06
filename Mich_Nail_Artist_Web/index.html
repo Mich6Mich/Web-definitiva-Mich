@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mich Nail Artist</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías editoriales: Cormorant Garamond + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0B0910',
+            night: '#130F1D',
+            plum: '#1C152B',
+            violetbrand: '#7C3AED',
+            violetdeep: '#5B21B6',
+            lilac: '#C4B5FD',
+            lilacsoft: '#EDE9FE',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Estilos personalizados y animaciones suaves para la estética editorial negro + violeta + lila */
+    :root {
+      --bg-obsidian: #0B0910;
+      --bg-night: #130F1D;
+      --violet-glow: rgba(124, 58, 237, 0.35);
+      --lilac-glow: rgba(196, 181, 253, 0.25);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: #0B0910;
+      color: #F5F3FF;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0B0910;
+      color: #F5F3FF;
+      overflow-x: hidden;
+    }
+
+    .font-editorial {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+
+    /* Cinta continua de atributos/highlights */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Brillo sutil violeta/lila en tarjetas */
+    .editorial-card {
+      background: linear-gradient(180deg, rgba(28, 21, 43, 0.72) 0%, rgba(16, 12, 26, 0.92) 100%);
+      border: 1px solid rgba(196, 181, 253, 0.16);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .editorial-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(196, 181, 253, 0.45);
+      box-shadow: 0 18px 40px -15px rgba(124, 58, 237, 0.32);
+    }
+
+    /* Scrollbar elegante */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0B0910;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3B2863;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #7C3AED;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-violet-600 selection:text-white">
+
+  <!-- Barra superior de anuncio / estética editorial -->
+  <div class="w-full bg-gradient-to-r from-[#2E1065] via-[#4C1D95] to-[#2E1065] text-lilacsoft text-xs tracking-[0.2em] uppercase py-2 px-4 text-center border-b border-lilac/20">
+    Turnos · Press-On · Servicios &amp; Precios
+  </div>
+
+  <!-- Navegación principal -->
+  <header class="sticky top-0 z-40 bg-[#0B0910]/85 backdrop-blur-xl border-b border-lilac/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- Enlaces izquierdos -->
+      <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-lilac/80">
+        <a href="#catalogo" class="hover:text-white transition">Servicios &amp; Sets</a>
+        <a href="#agenda" class="hover:text-white transition">Agenda</a>
+        <a href="#destacado" class="hover:text-white transition">Destacado</a>
+      </nav>
+
+      <!-- Logo / Marca central -->
+      <a id="brand-logo-trigger" href="#" class="flex flex-col items-center text-center group select-none">
+        <span class="font-editorial text-2xl sm:text-3xl font-semibold tracking-[0.14em] text-white group-hover:text-lilac transition">
+          MICH NAIL ARTIST
+        </span>
+        <span class="text-[10px] uppercase tracking-[0.28em] text-lilac/70 -mt-0.5">
+          Manicuría &amp; Press-On Studio
+        </span>
+      </a>
+
+      <!-- Acciones derechas: Redes + Botón Modo Edición -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Instagram -->
+        <a id="nav-ig-link" href="https://www.instagram.com/mich.nailartist?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+           aria-label="Instagram de Mich Nail Artist"
+           class="p-2.5 rounded-full border border-lilac/20 bg-night/80 text-lilac hover:text-white hover:border-violet-400 hover:bg-violet-600/20 transition" title="Instagram">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+
+        <!-- Facebook -->
+        <a id="nav-fb-link" href="https://www.facebook.com/share/1GPvMjHagU/" target="_blank" rel="noopener noreferrer"
+           aria-label="Facebook de Mich Nail Artist"
+           class="p-2.5 rounded-full border border-lilac/20 bg-night/80 text-lilac hover:text-white hover:border-violet-400 hover:bg-violet-600/20 transition" title="Facebook">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
+          </svg>
+        </a>
+
+        <!-- Botón Modo Edición / Gestionar (solo visible en modo dueña) -->
+        <button id="open-editor-btn" type="button"
+                class="admin-only-control hidden items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full text-xs font-medium tracking-wider uppercase bg-gradient-to-r from-violet-600 to-purple-700 hover:from-violet-500 hover:to-purple-600 text-white shadow-lg shadow-violet-900/50 border border-lilac/30 transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+          </svg>
+          <span>Modo Edición</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast / Notificación discreta sin alert() -->
+  <div id="toast-banner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded-2xl border border-lilac/30 bg-plum/95 backdrop-blur-xl px-4 py-3 text-sm text-lilacsoft shadow-2xl">
+    <div class="flex items-center gap-2.5">
+      <span class="w-2.5 h-2.5 rounded-full bg-violet-400 animate-pulse"></span>
+      <span id="toast-message">Cambios guardados</span>
+    </div>
+  </div>
+
+  <!-- HERO EDITORIAL DESTACADO -->
+  <section class="relative overflow-hidden border-b border-lilac/15">
+    <!-- Halos violeta y lila sobre negro profundo -->
+    <div class="pointer-events-none absolute -top-24 -right-24 w-[480px] h-[480px] rounded-full bg-violet-700/20 blur-[120px]"></div>
+    <div class="pointer-events-none absolute bottom-0 left-1/4 w-[380px] h-[380px] rounded-full bg-purple-400/10 blur-[110px]"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 lg:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <!-- Columna editorial izquierda -->
+        <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-lilac/25 bg-plum/70 text-[11px] uppercase tracking-[0.22em] text-lilac">
+            <span class="w-1.5 h-1.5 rounded-full bg-lilac"></span>
+            <span id="hero-badge">Desde 2023</span>
+          </div>
+
+          <h1 id="hero-title" class="font-editorial text-5xl sm:text-6xl lg:text-7xl font-normal leading-[1.02] tracking-tight text-white">
+            Mich <br>
+            <span class="italic text-lilac">Nail Artist</span>
+          </h1>
+
+          <p id="hero-subtitle" class="text-sm sm:text-base text-lilac/80 max-w-xl mx-auto lg:mx-0 leading-relaxed font-light">
+            Semipermanente, capping fortalecedor, soft gel, soft acrílico, esculpidas y sets press-on.
+          </p>
+
+          <!-- Botones principales -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1">
+            <a href="#agenda"
+               class="px-6 py-3.5 rounded-full bg-gradient-to-r from-violet-600 via-purple-600 to-violet-700 hover:from-violet-500 hover:to-purple-500 text-white text-xs sm:text-sm font-medium tracking-[0.14em] uppercase shadow-lg shadow-violet-950/80 border border-lilac/30 transition">
+              Ver Días y Horarios →
+            </a>
+            <a href="#catalogo"
+               class="px-6 py-3.5 rounded-full border border-lilac/30 bg-night/70 hover:bg-plum text-lilacsoft text-xs sm:text-sm font-medium tracking-[0.14em] uppercase transition">
+              Explorar Servicios &amp; Sets
+            </a>
+          </div>
+
+          <!-- Tres píldoras de atributos estilo editorial -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-3 text-xs text-lilac/90">
+            <div class="flex items-center justify-center lg:justify-start gap-2 px-3.5 py-2.5 rounded-xl bg-night/90 border border-lilac/15">
+              <span class="text-violet-400">✦</span>
+              <span>Higiene &amp; Bioseguridad</span>
+            </div>
+            <div class="flex items-center justify-center lg:justify-start gap-2 px-3.5 py-2.5 rounded-xl bg-night/90 border border-lilac/15">
+              <span class="text-lilac">✦</span>
+              <span>Press-On Reutilizables</span>
+            </div>
+            <div class="flex items-center justify-center lg:justify-start gap-2 px-3.5 py-2.5 rounded-xl bg-night/90 border border-lilac/15">
+              <span class="text-violet-400">✦</span>
+              <span>Turnos por WhatsApp</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Columna visual derecha (imagen de portada editable) -->
+        <div class="lg:col-span-6">
+          <div class="relative rounded-[2rem] overflow-hidden border border-lilac/25 bg-plum shadow-2xl shadow-violet-950/60 aspect-[4/4.3] sm:aspect-[4/4]">
+            <img id="hero-image"
+                 src="https://scontent.faep9-3.fna.fbcdn.net/v/t39.30808-1/916728386_122150579721074077_8459642199647921908_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1094&ctp=s200x200&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeGBFmhqSn-oL9KLZ7t8RgfXtx56rjY_tia3HnquNj-2JlTX5i_WcpcbTtrqCrmegZwCYnHztmsnCpMcsC1mDiJm&_nc_ohc=EoeAJAWCQwkQ7kNvwGo_Fxu&_nc_oc=Adrw5iWflldbtdgupQWX1jF_BLK1R_4UfH9TUptxT2WugPif9TAkB3r3VDQTflbL4EU&_nc_zt=24&_nc_ht=scontent.faep9-3.fna&_nc_gid=Fi9B9K8wXOpeMutHXcezUg&_nc_ss=7b3a8&oh=00_AQVACnbbHHXx6NtDWZIA4CMzX90yzC7lvAxP8YH2QHPHVw&oe=6B1AA91C"
+                 alt="Manicuría Mich Nail Artist"
+                 onerror="this.onerror=null;this.src='https://placehold.co/900x900/1c152b/c4b5fd?text=Mich+Nail+Artist';"
+                 class="w-full h-full object-cover object-center" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0B0910] via-transparent to-violet-950/20"></div>
+            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3">
+              <div class="rounded-2xl bg-[#0B0910]/85 backdrop-blur-md border border-lilac/20 px-4 py-3">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-lilac/70">Autor</p>
+                <p class="font-editorial text-xl text-white">Michelle Alonso</p>
+              </div>
+              <button type="button" onclick="openEditorTab('images')"
+                      class="admin-only-control hidden px-3.5 py-2 rounded-full bg-obsidian/85 hover:bg-violet-600 text-lilac hover:text-white border border-lilac/30 text-[11px] uppercase tracking-wider backdrop-blur-md transition cursor-pointer">
+                Cambiar Foto
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANDA DE ATRIBUTOS / HIGHLIGHTS -->
+  <div class="w-full bg-gradient-to-r from-[#3B0764] via-[#581C87] to-[#3B0764] border-y border-lilac/25 py-3 overflow-hidden">
+    <div class="animate-marquee text-xs uppercase tracking-[0.24em] text-lilacsoft font-medium">
+      <div class="flex items-center gap-8 px-4">
+        <span>Semipermanente</span>
+        <span>Soft Acrílico</span>
+        <span class="text-lilac">✦</span>
+        <span>Capping &amp; Kapping</span>
+        <span class="text-lilac">✦</span>
+        <span>Soft Gel</span>
+        <span class="text-lilac">✦</span>
+        <span>Press-On Sets a Medida</span>
+        <span class="text-lilac">✦</span>
+        <span>Nail Art &amp; Cromados</span>
+        <span class="text-lilac">✦</span>
+        <span>Atención Personalizada</span>
+        <span class="text-lilac">✦</span>
+      </div>
+      <div class="flex items-center gap-8 px-4" aria-hidden="true">
+        <span>Semipermanente</span>
+        <span>Soft Acrílico</span>
+        <span class="text-lilac">✦</span>
+        <span>Capping &amp; Kapping</span>
+        <span class="text-lilac">✦</span>
+        <span>Soft Gel</span>
+        <span class="text-lilac">✦</span>
+        <span>Press-On Sets a Medida</span>
+        <span class="text-lilac">✦</span>
+        <span>Nail Art &amp; Cromados</span>
+        <span class="text-lilac">✦</span>
+        <span>Atención Personalizada</span>
+        <span class="text-lilac">✦</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- GRILLA PRINCIPAL EN 4 COLUMNAS: SERVICIOS & PRODUCTOS / SETS -->
+  <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+    <!-- Encabezado de sección + filtros -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.25em] text-lilac/70 mb-2">Menú &amp; Colección</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-white">Servicios y Sets Disponibles</h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" data-filter="all"
+                class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-violet-600 text-white border border-lilac/30 transition cursor-pointer">
+          Todos
+        </button>
+        <button type="button" data-filter="servicio"
+                class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-night text-lilac border border-lilac/20 hover:border-lilac/50 transition cursor-pointer">
+          Servicios
+        </button>
+        <button type="button" data-filter="producto"
+                class="filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] bg-night text-lilac border border-lilac/20 hover:border-lilac/50 transition cursor-pointer">
+          Productos / Press-On
+        </button>
+      </div>
+    </div>
+
+    <!-- Grilla en 4 columnas (1 en móvil, 2 en tablet, 4 en desktop) -->
+    <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Renderizado dinámico por JS -->
+    </div>
+  </section>
+
+  <!-- SECCIÓN INTERACTIVA DE DÍAS Y HORARIOS DISPONIBLES + RESERVA WHATSAPP -->
+  <section id="agenda" class="border-y border-lilac/15 bg-gradient-to-b from-night/70 via-[#161024] to-obsidian py-14 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <p class="text-xs uppercase tracking-[0.25em] text-lilac/70 mb-2">Agenda en Tiempo Real</p>
+        <h2 class="font-editorial text-4xl sm:text-5xl text-white mb-3">Días y Horarios Disponibles</h2>
+        <p class="text-sm text-lilac/80 font-light">
+          Elegí el servicio o set, seleccioná un día y un horario libre, y enviá tu solicitud directo al WhatsApp de <strong class="text-white font-medium">Mich Nail Artist</strong> con el detalle listo.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Columna izquierda: Selección de Día y Horario -->
+        <div class="lg:col-span-7 rounded-3xl border border-lilac/20 bg-plum/55 backdrop-blur-md p-6 sm:p-8 space-y-7">
+          <!-- Paso 1: Elegir día -->
+          <div>
+            <div class="flex items-center justify-between mb-3.5">
+              <label class="text-xs uppercase tracking-[0.2em] text-lilac font-semibold">1. Seleccioná un día</label>
+              <button type="button" onclick="openEditorTab('schedule')" class="admin-only-control hidden text-xs text-violet-300 hover:text-white underline underline-offset-4 cursor-pointer">
+                Editar días y horarios
+              </button>
+            </div>
+            <div id="days-container" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-2.5">
+              <!-- Días generados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Paso 2: Elegir horario -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.2em] text-lilac font-semibold mb-3.5">2. Horarios disponibles del día</label>
+            <div id="slots-container" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              <!-- Horarios generados dinámicamente -->
+            </div>
+          </div>
+
+          <!-- Paso 3: Elegir servicio o producto -->
+          <div>
+            <label for="booking-item-select" class="block text-xs uppercase tracking-[0.2em] text-lilac font-semibold mb-2.5">
+              3. Servicio o Producto elegido
+            </label>
+            <select id="booking-item-select"
+                    class="w-full rounded-2xl bg-obsidian border border-lilac/25 px-4 py-3 text-sm text-white focus:outline-none focus:border-violet-400">
+              <!-- Opciones cargadas desde el catálogo -->
+            </select>
+          </div>
+        </div>
+
+        <!-- Columna derecha: Resumen de Turno / Pedido + Botón WhatsApp y Redes -->
+        <div class="lg:col-span-5 rounded-3xl border border-lilac/30 bg-gradient-to-br from-[#231938] via-[#171126] to-[#0E0B15] p-6 sm:p-8 shadow-2xl shadow-violet-950/60 space-y-6">
+          <div class="flex items-center justify-between border-b border-lilac/15 pb-4">
+            <div>
+              <span class="text-[11px] uppercase tracking-[0.22em] text-lilac/70">Resumen de Reserva</span>
+              <h3 class="font-editorial text-3xl text-white mt-0.5">Mich Nail Artist</h3>
+            </div>
+            <span class="px-3 py-1 rounded-full text-[11px] uppercase tracking-wider bg-violet-600/30 text-lilac border border-lilac/25">
+              WhatsApp Directo
+            </span>
+          </div>
+
+          <div class="space-y-3 text-sm">
+            <div class="flex items-center justify-between py-2 border-b border-lilac/10">
+              <span class="text-lilac/70">Día elegido:</span>
+              <span id="summary-day" class="font-medium text-white">—</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-lilac/10">
+              <span class="text-lilac/70">Horario:</span>
+              <span id="summary-slot" class="font-medium text-lilac">—</span>
+            </div>
+            <div class="flex items-center justify-between py-2 border-b border-lilac/10">
+              <span class="text-lilac/70">Opción:</span>
+              <span id="summary-item" class="font-medium text-white text-right max-w-[60%]">—</span>
+            </div>
+            <div class="flex items-center justify-between py-2">
+              <span class="text-lilac/70">Valor estimado:</span>
+              <span id="summary-price" class="font-editorial text-2xl text-lilac">—</span>
+            </div>
+          </div>
+
+          <!-- Nombre opcional de clienta -->
+          <div>
+            <label for="client-name-input" class="block text-xs uppercase tracking-[0.18em] text-lilac/75 mb-2">
+              Tu nombre (opcional)
+            </label>
+            <input id="client-name-input" type="text" placeholder="Ej: Camila"
+                   class="w-full rounded-2xl bg-obsidian/90 border border-lilac/20 px-4 py-2.5 text-sm text-white placeholder-lilac/35 focus:outline-none focus:border-violet-400" />
+          </div>
+
+          <!-- Vista previa del mensaje -->
+          <div class="rounded-2xl bg-obsidian/80 border border-lilac/15 p-3.5">
+            <p class="text-[10px] uppercase tracking-[0.2em] text-lilac/60 mb-1">Mensaje que se enviará</p>
+            <p id="whatsapp-preview-text" class="text-xs text-lilacsoft/90 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Botón principal WhatsApp -->
+          <a id="whatsapp-booking-btn" href="#" target="_blank" rel="noopener noreferrer"
+             class="w-full flex items-center justify-center gap-2.5 py-4 px-6 rounded-2xl bg-gradient-to-r from-violet-600 via-purple-600 to-fuchsia-700 hover:from-violet-500 hover:to-fuchsia-600 text-white font-medium text-sm tracking-[0.12em] uppercase shadow-lg shadow-violet-900/70 border border-lilac/35 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.458 3.475 1.328 4.988l-1.39 5.078 5.197-1.363c1.459.797 3.105 1.217 4.834 1.217 5.516 0 9.969-4.453 9.969-9.969s-4.453-9.969-9.969-9.969zm5.821 14.184c-.244.688-1.414 1.314-1.946 1.398-.526.082-1.191.117-1.926-.117-.444-.141-1.015-.33-1.745-.646-3.071-1.326-5.076-4.42-5.23-4.625-.154-.205-1.253-1.666-1.253-3.178 0-1.512.792-2.256 1.073-2.564.281-.308.614-.385.819-.385.205 0 .41.002.59.011.189.009.442-.072.692.527.256.615.871 2.128.948 2.282.077.154.128.333.026.538-.102.205-.154.333-.308.513-.154.179-.324.401-.462.538-.154.154-.314.321-.135.629.179.308.796 1.313 1.709 2.127 1.174 1.047 2.164 1.372 2.472 1.526.308.154.487.128.667-.077.179-.205.769-.897.974-1.205.205-.308.41-.256.692-.154.282.102 1.794.846 2.102 1 .308.154.513.231.59.359.077.128.077.743-.167 1.431z"/>
+            </svg>
+            <span>Reservar por WhatsApp</span>
+          </a>
+
+          <!-- Botones secundarios de Instagram y Facebook -->
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <a href="https://www.instagram.com/mich.nailartist?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-lilac/25 bg-night/80 hover:bg-violet-900/40 text-xs uppercase tracking-[0.14em] text-lilacsoft transition">
+              <span>Instagram</span>
+              <span>↗</span>
+            </a>
+            <a href="https://www.facebook.com/share/1GPvMjHagU/" target="_blank" rel="noopener noreferrer"
+               class="flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-lilac/25 bg-night/80 hover:bg-violet-900/40 text-xs uppercase tracking-[0.14em] text-lilacsoft transition">
+              <span>Facebook</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECCIÓN EDITORIAL DESTACADA: PRODUCTO / SET ESTRELLA -->
+  <section id="destacado" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+    <div class="rounded-[2.25rem] border border-lilac/20 bg-gradient-to-r from-plum/85 via-night to-[#1E1433] overflow-hidden shadow-2xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 items-center">
+        <!-- Info izquierda -->
+        <div class="lg:col-span-6 p-7 sm:p-12 space-y-5">
+          <p class="text-xs uppercase tracking-[0.25em] text-lilac">✦ Set Estrella de Temporada</p>
+          <h2 id="featured-title" class="font-editorial text-4xl sm:text-5xl text-white">Press On Nails</h2>
+          <p id="featured-desc" class="text-sm sm:text-base text-lilac/80 leading-relaxed font-light">
+            Uñas postizas con diseño y forma personalizados, listas para colocar en casa. El kit incluye los accesorios necesarios para su aplicación.
+          </p>
+
+          <ul id="featured-bullets" class="space-y-2 text-xs sm:text-sm text-lilacsoft/90">
+            <li class="flex items-center gap-2.5"><span class="text-violet-400">✓</span> Acabado brillante o mate</li>
+            <li class="flex items-center gap-2.5"><span class="text-violet-400">✓</span> Kit completo con adhesivos, pegamento, lima y mini buffer</li>
+            <li class="flex items-center gap-2.5"><span class="text-violet-400">✓</span> Reutilizables hasta múltiples puestas</li>
+          </ul>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <span id="featured-price" class="font-editorial text-3xl sm:text-4xl text-white">$16.000</span>
+            <button id="featured-order-btn" type="button"
+                    class="px-6 py-3.5 rounded-full bg-violet-600 hover:bg-violet-500 text-white text-xs uppercase tracking-[0.16em] font-medium border border-lilac/30 shadow-lg shadow-violet-950/70 transition cursor-pointer">
+              Pedir este Set por WhatsApp
+            </button>
+          </div>
+        </div>
+
+        <!-- Imagen derecha -->
+        <div class="lg:col-span-6 h-full min-h-[320px] sm:min-h-[430px] relative">
+          <img id="featured-image"
+               src="https://i.pinimg.com/736x/fd/53/63/fd536381444a6828eea84786fe623f76.jpg"
+               alt="Nocturne Lilac Press-On Set"
+               onerror="this.onerror=null;this.src='https://placehold.co/900x800/1c152b/c4b5fd?text=Set+Estrella';"
+               class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-night/60 via-transparent to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER EDITORIAL CON REDES Y WHATSAPP -->
+  <footer class="border-t border-lilac/15 bg-[#08060C] py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+      <div>
+        <p class="font-editorial text-2xl tracking-[0.14em] text-white">MICH NAIL ARTIST</p>
+        <p class="text-xs text-lilac/65 mt-1">Manicuría · Press-On · &amp; Precios</p>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-3">
+        <a href="https://wa.me/5491136347763" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2.5 rounded-full bg-violet-600/20 hover:bg-violet-600/35 border border-lilac/30 text-xs uppercase tracking-[0.14em] text-lilacsoft transition">
+          WhatsApp · 11 3634-7763
+        </a>
+        <a href="https://www.instagram.com/mich.nailartist?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2.5 rounded-full bg-night hover:bg-plum border border-lilac/20 text-xs uppercase tracking-[0.14em] text-lilac transition">
+          Instagram
+        </a>
+        <a href="https://www.facebook.com/share/1GPvMjHagU/" target="_blank" rel="noopener noreferrer"
+           class="px-4 py-2.5 rounded-full bg-night hover:bg-plum border border-lilac/20 text-xs uppercase tracking-[0.14em] text-lilac transition">
+          Facebook
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL / PANEL DE MODO EDICIÓN PARA LA DUEÑA (PERSISTENTE EN LOCALSTORAGE) -->
+  <!-- ===================================================================== -->
+  <div id="editor-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-md p-3 sm:p-6 overflow-y-auto">
+    <div class="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-3xl border border-lilac/30 bg-[#120E1C] text-lilacsoft shadow-2xl overflow-hidden my-auto">
+      <!-- Encabezado del panel de edición -->
+      <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-lilac/15 bg-plum/60">
+        <div>
+          <span class="text-[10px] uppercase tracking-[0.24em] text-lilac">Panel de Gestión</span>
+          <h3 class="font-editorial text-2xl sm:text-3xl text-white">Modo Edición · Mich Nail Artist</h3>
+        </div>
+
+        <div class="flex items-center gap-2">
+        <button type="button" id="export-json-btn"
+                class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer">
+          Exportar JSON
+        </button>
+        <label class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer">
+          Importar JSON
+          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+        <button type="button" id="reset-default-btn"
+                class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-rose-950/60 border border-rose-400/25 text-rose-200 transition cursor-pointer">
+          Restablecer datos de fábrica
+        </button>
+        <button type="button" id="lock-admin-btn"
+                class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer"
+                title="Ocultar controles de edición">
+          Salir de modo dueña
+        </button>
+        <button type="button" id="close-editor-btn"
+                  class="p-2 rounded-xl bg-obsidian hover:bg-violet-600 text-lilac hover:text-white border border-lilac/25 transition cursor-pointer"
+                  aria-label="Cerrar panel de edición">
+            ✕
+          </button>
+        </div>
+      </div>
+
+      <!-- Pestañas del editor -->
+      <div class="flex flex-wrap gap-2 px-6 py-3 border-b border-lilac/15 bg-obsidian/60 text-xs uppercase tracking-[0.14em]">
+        <button type="button" data-editor-tab="items"
+                class="editor-tab-btn px-4 py-2 rounded-xl bg-violet-600 text-white cursor-pointer">
+          Servicios y Productos
+        </button>
+        <button type="button" data-editor-tab="images"
+                class="editor-tab-btn px-4 py-2 rounded-xl bg-night text-lilac hover:text-white border border-lilac/20 cursor-pointer">
+          Portada y Producto Estrella
+        </button>
+        <button type="button" data-editor-tab="schedule"
+                class="editor-tab-btn px-4 py-2 rounded-xl bg-night text-lilac hover:text-white border border-lilac/20 cursor-pointer">
+          Días y Horarios
+        </button>
+      </div>
+
+      <!-- Contenido scrollable del editor -->
+      <div class="p-6 overflow-y-auto space-y-6 flex-1">
+        <!-- PESTAÑA 1: SERVICIOS Y PRODUCTOS -->
+        <div id="editor-tab-items" class="editor-tab-panel space-y-8">
+          <!-- Formulario para agregar o editar un ítem -->
+          <form id="item-form" class="rounded-2xl border border-lilac/20 bg-plum/40 p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h4 id="item-form-title" class="font-editorial text-2xl text-white">Agregar Nuevo Servicio o Producto</h4>
+              <button type="button" id="cancel-edit-item-btn" class="hidden text-xs text-lilac hover:underline cursor-pointer">
+                Cancelar edición
+              </button>
+            </div>
+
+            <input type="hidden" id="edit-item-id" />
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">Nombre *</label>
+                <input id="item-name" type="text" required placeholder="Ej: Soft Gel Sculpt"
+                       class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-violet-400" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">Tipo *</label>
+                <select id="item-type"
+                        class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-violet-400">
+                  <option value="servicio">Servicio</option>
+                  <option value="producto">Producto / Press-On</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">Precio (ej: $15.000) *</label>
+                <input id="item-price" type="text" required placeholder="$15.000"
+                       class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-violet-400" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs text-lilac/80 mb-1">Descripción corta</label>
+              <input id="item-desc" type="text" placeholder="Ej: Extensiones en gel suave con acabado lila cromado."
+                     class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-violet-400" />
+            </div>
+
+            <!-- Imagen: subir archivo o pegar URL -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-end">
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">URL de Imagen o Data URL</label>
+                <input id="item-image-url" type="text" placeholder="https://... o subí una foto al lado"
+                       class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-violet-400" />
+              </div>
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">Subir foto desde tu dispositivo</label>
+                <input id="item-image-file" type="file" accept="image/*"
+                       class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3 py-1.5 text-xs text-lilac file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-violet-600 file:text-white hover:file:bg-violet-500 cursor-pointer" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between pt-2">
+              <div class="flex items-center gap-3">
+                <img id="item-form-preview" src="https://placehold.co/120x120/1c152b/c4b5fd?text=Preview"
+                     alt="Vista previa" class="w-14 h-14 rounded-xl object-cover border border-lilac/25" />
+                <span class="text-xs text-lilac/65">Vista previa de la imagen</span>
+              </div>
+
+              <button type="submit"
+                      class="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs uppercase tracking-wider font-medium transition cursor-pointer">
+                Guardar en Catálogo
+              </button>
+            </div>
+          </form>
+
+          <!-- Lista de ítems actuales para editar o eliminar -->
+          <div>
+            <h4 class="font-editorial text-2xl text-white mb-3">Ítems Actuales en el Catálogo</h4>
+            <div id="editor-items-list" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+              <!-- Cargado por JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- PESTAÑA 2: PORTADA Y PRODUCTO ESTRELLA -->
+        <div id="editor-tab-images" class="editor-tab-panel hidden space-y-6">
+          <form id="branding-form" class="space-y-6">
+            <div class="rounded-2xl border border-lilac/20 bg-plum/40 p-5 space-y-4">
+              <h4 class="font-editorial text-2xl text-white">Portada Principal (Hero)</h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">Etiqueta superior</label>
+                  <input id="brand-hero-badge" type="text"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">Título principal (podés usar &lt;br&gt;)</label>
+                  <input id="brand-hero-title" type="text"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">Subtítulo / Descripción</label>
+                <textarea id="brand-hero-subtitle" rows="2"
+                          class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">URL Imagen de Portada</label>
+                  <input id="brand-hero-img-url" type="text"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">O subir nueva foto de Portada</label>
+                  <input id="brand-hero-img-file" type="file" accept="image/*"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3 py-1.5 text-xs text-lilac file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-violet-600 file:text-white cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-lilac/20 bg-plum/40 p-5 space-y-4">
+              <h4 class="font-editorial text-2xl text-white">Producto / Set Estrella Destacado</h4>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">Nombre del Set Estrella</label>
+                  <input id="brand-feat-title" type="text"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">Precio</label>
+                  <input id="brand-feat-price" type="text"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs text-lilac/80 mb-1">Descripción del Set Estrella</label>
+                <textarea id="brand-feat-desc" rows="2"
+                          class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white"></textarea>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">URL Imagen Set Estrella</label>
+                  <input id="brand-feat-img-url" type="text"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs text-lilac/80 mb-1">O subir foto del Set Estrella</label>
+                  <input id="brand-feat-img-file" type="file" accept="image/*"
+                         class="w-full rounded-xl bg-obsidian border border-lilac/25 px-3 py-1.5 text-xs text-lilac file:mr-3 file:py-1 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-violet-600 file:text-white cursor-pointer" />
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end">
+              <button type="submit"
+                      class="px-6 py-3 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs uppercase tracking-wider font-medium transition cursor-pointer">
+                Guardar Cambios de Portada y Destacado
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- PESTAÑA 3: DÍAS Y HORARIOS DISPONIBLES -->
+        <div id="editor-tab-schedule" class="editor-tab-panel hidden space-y-6">
+          <div class="rounded-2xl border border-lilac/20 bg-plum/40 p-5 space-y-4">
+            <h4 class="font-editorial text-2xl text-white">Agregar Nuevo Día Disponible</h4>
+            <form id="add-day-form" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="new-day-label" type="text" required placeholder="Ej: Sábado 12/12"
+                     class="rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+              <input id="new-day-slots" type="text" required placeholder="Horarios separados por coma: 09:30, 11:30, 15:00"
+                     class="rounded-xl bg-obsidian border border-lilac/25 px-3.5 py-2 text-sm text-white" />
+              <button type="submit"
+                      class="rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs uppercase tracking-wider font-medium px-4 py-2 cursor-pointer">
+                + Agregar Día
+              </button>
+            </form>
+          </div>
+
+          <div id="editor-days-list" class="space-y-4">
+            <!-- Días y horarios editables generados por JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE APLICACIÓN (ESTADO, PERSISTENCIA, AGENDA, WHATSAPP, EDITOR) -->
+  <!-- ===================================================================== -->
+  <script>
+    const WHATSAPP_NUMBER = '5491136347763';
+    const STORAGE_KEY = 'mich_nail_artist_state_v3';
+    const ADMIN_KEY_PARAM = 'admin';
+    const ADMIN_SECRET = 'mich';
+    const ADMIN_SESSION_KEY = 'mich_nail_admin_unlocked';
+
+    // Control de acceso al modo edición (oculto para clientas)
+    function isAdminUnlocked() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get(ADMIN_KEY_PARAM) === ADMIN_SECRET) {
+          localStorage.setItem(ADMIN_SESSION_KEY, '1');
+          // Limpia el parámetro de la barra de direcciones para no compartirlo por error
+          const cleanUrl = window.location.pathname + window.location.hash;
+          window.history.replaceState({}, '', cleanUrl);
+          return true;
+        }
+        return localStorage.getItem(ADMIN_SESSION_KEY) === '1';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function applyAdminVisibility(unlocked) {
+      document.querySelectorAll('.admin-only-control').forEach(el => {
+        if (unlocked) {
+          el.classList.remove('hidden');
+          if (el.id === 'open-editor-btn') el.classList.add('inline-flex');
+        } else {
+          el.classList.add('hidden');
+          el.classList.remove('inline-flex');
+        }
+      });
+    }
+
+    function unlockAdminMode() {
+      try {
+        localStorage.setItem(ADMIN_SESSION_KEY, '1');
+      } catch (e) {}
+      applyAdminVisibility(true);
+      showToast('Modo dueña activado');
+    }
+
+    function lockAdminMode() {
+      try {
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch (e) {}
+      closeEditor();
+      applyAdminVisibility(false);
+      showToast('Modo edición oculto (vista de clienta)');
+    }
+
+    // Datos iniciales exactos de Mich Nail Artist
+    const DEFAULT_STATE = {
+      branding: {
+        heroBadge: 'MICH · STUDIO',
+        heroTitle: 'Mich <br><span class="italic text-lilac">Nail Artist</span>',
+        heroSubtitle: 'Semipermanente, capping fortalecedor, soft gel, soft acrílico, esculpidas y sets press-on.',
+        heroImage: 'https://scontent.faep9-3.fna.fbcdn.net/v/t39.30808-1/916728386_122150579721074077_8459642199647921908_n.jpg?stp=dst-jpg_tt6&cstp=mx1080x1094&ctp=s200x200&_nc_cat=108&_nc_map=urlgen_bucketless&ccb=1-7&_nc_sid=1d2534&_nc_eui2=AeGBFmhqSn-oL9KLZ7t8RgfXtx56rjY_tia3HnquNj-2JlTX5i_WcpcbTtrqCrmegZwCYnHztmsnCpMcsC1mDiJm&_nc_ohc=EoeAJAWCQwkQ7kNvwGo_Fxu&_nc_oc=Adrw5iWflldbtdgupQWX1jF_BLK1R_4UfH9TUptxT2WugPif9TAkB3r3VDQTflbL4EU&_nc_zt=24&_nc_ht=scontent.faep9-3.fna&_nc_gid=Fi9B9K8wXOpeMutHXcezUg&_nc_ss=7b3a8&oh=00_AQVACnbbHHXx6NtDWZIA4CMzX90yzC7lvAxP8YH2QHPHVw&oe=6B1AA91C',
+        featuredTitle: 'Press On Nails',
+        featuredDesc: 'Uñas postizas con diseño y forma personalizados, listas para colocar en casa. El kit incluye los accesorios necesarios para su aplicación.',
+        featuredPrice: '$16.000',
+        featuredImage: 'https://i.pinimg.com/736x/fd/53/63/fd536381444a6828eea84786fe623f76.jpg'
+      },
+      items: [
+        {
+          id: 'srv-esculpidas-27',
+          name: 'Esculpidas Acrílico(dual system)',
+          type: 'servicio',
+          price: '$27.000',
+          desc: 'Esculpidas en acrílico / dual system con estructura definida y acabado profesional.',
+          image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'srv-esculpidas-25',
+          name: 'Esculpidas Acrílico(dual system) · Clásico',
+          type: 'servicio',
+          price: '$25.000',
+          desc: 'Esculpidas en acrílico / dual system con terminación prolija y larga duración.',
+          image: 'https://images.unsplash.com/photo-1519014816548-bf5fe059798b?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'srv-semipermanente',
+          name: 'Semipermanente',
+          type: 'servicio',
+          price: '$17.000',
+          desc: 'Esmaltado semipermanente con preparación completa de cutícula y brillo espejo.',
+          image: 'https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'srv-capping',
+          name: 'Capping / Kapping Gel',
+          type: 'servicio',
+          price: '$22.000',
+          desc: 'Baño protector en gel para reforzar la uña natural y acompañar su crecimiento.',
+          image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'srv-soft-gel',
+          name: 'Soft Gel',
+          type: 'servicio',
+          price: '$25.000',
+          desc: 'Extensiones soft gel livianas con forma a elección y excelente adherencia.',
+          image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'prd-press-basicas',
+          name: 'Press On Nails básicas',
+          type: 'producto',
+          price: '$13.000',
+          desc: 'Set press-on básico listo para colocar en casa con acabado prolijo y versátil.',
+          image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'srv-soft-acrilico-liso',
+          name: 'Soft acrílico liso',
+          type: 'servicio',
+          price: '$19.000',
+          desc: 'Sistema soft acrílico en color liso elegante, ideal para un look limpio y definido.',
+          image: 'https://images.unsplash.com/photo-1571290274554-6a2eaa771e5f?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'srv-soft-acrilico-perso',
+          name: 'Soft acrílico personalizado',
+          type: 'servicio',
+          price: '$23.000',
+          desc: 'Soft acrílico con diseño, detalles o acabado personalizado según tu estilo.',
+          image: 'https://images.unsplash.com/photo-1607779097040-26e80aa78e66?auto=format&fit=crop&w=800&q=80'
+        },
+        {
+          id: 'prd-press-perso',
+          name: 'Press on personalizadas',
+          type: 'producto',
+          price: '$16.000',
+          desc: 'Set press-on personalizado a tu medida con diseño exclusivo y reutilizable.',
+          image: 'https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=800&q=80'
+        }
+      ],
+      schedule: [
+        { id: 'd-1', label: 'Lun 07/12', slots: ['10:00', '12:00', '15:30', '17:30'] },
+        { id: 'd-2', label: 'Mar 08/12', slots: ['09:30', '11:30', '16:00'] },
+        { id: 'd-3', label: 'Mié 09/12', slots: ['10:30', '14:00', '16:30', '18:30'] },
+        { id: 'd-4', label: 'Jue 10/12', slots: ['09:30', '13:00', '15:00', '17:00'] },
+        { id: 'd-5', label: 'Vie 11/12', slots: ['10:00', '12:30', '15:30'] }
+      ]
+    };
+
+    // Estado activo
+    let state = loadState();
+    let activeFilter = 'all';
+    let selectedDayId = state.schedule[0]?.id || '';
+    let selectedSlot = state.schedule[0]?.slots[0] || '';
+    let selectedItemId = state.items[0]?.id || '';
+    let tempNewItemImage = '';
+    let tempHeroImage = '';
+    let tempFeaturedImage = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          const fresh = structuredClone(DEFAULT_STATE);
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+          return fresh;
+        }
+        const parsed = JSON.parse(raw);
+        return {
+          branding: { ...DEFAULT_STATE.branding, ...(parsed.branding || {}) },
+          items: Array.isArray(parsed.items) ? parsed.items : structuredClone(DEFAULT_STATE.items),
+          schedule: Array.isArray(parsed.schedule) ? parsed.schedule : structuredClone(DEFAULT_STATE.schedule)
+        };
+      } catch (err) {
+        console.error('Error cargando estado:', err);
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(toastMsg = 'Cambios guardados automáticamente') {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        showToast(toastMsg);
+      } catch (err) {
+        console.error('Error guardando en localStorage:', err);
+        showToast('Aviso: si subiste imágenes muy pesadas, usá una URL liviana.');
+      }
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      const text = document.getElementById('toast-message');
+      text.textContent = msg;
+      banner.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, 2800);
+    }
+
+    // Render general
+    function renderAll() {
+      renderBranding();
+      renderCatalogGrid();
+      renderBookingSelect();
+      renderDays();
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    function renderBranding() {
+      const b = state.branding;
+      document.getElementById('hero-badge').textContent = b.heroBadge;
+      document.getElementById('hero-title').innerHTML = b.heroTitle;
+      document.getElementById('hero-subtitle').textContent = b.heroSubtitle;
+
+      const heroImg = document.getElementById('hero-image');
+      heroImg.src = b.heroImage || 'https://placehold.co/900x900/1c152b/c4b5fd?text=Mich+Nail+Artist';
+
+      document.getElementById('featured-title').textContent = b.featuredTitle;
+      document.getElementById('featured-desc').textContent = b.featuredDesc;
+      document.getElementById('featured-price').textContent = b.featuredPrice;
+
+      const featImg = document.getElementById('featured-image');
+      featImg.src = b.featuredImage || 'https://placehold.co/900x800/1c152b/c4b5fd?text=Set+Estrella';
+
+      document.getElementById('featured-order-btn').onclick = () => {
+        const msg = `Hola Mich! 👋 Quiero consultar / pedir el set destacado "${b.featuredTitle}" (${b.featuredPrice}).`;
+        window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+      };
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalog-grid');
+      const filtered = activeFilter === 'all'
+        ? state.items
+        : state.items.filter(i => i.type === activeFilter);
+
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="col-span-full text-center py-12 rounded-3xl border border-lilac/15 bg-night/60">
+            <p class="text-lilac/75 text-sm">No hay ítems en esta categoría todavía.</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const badgeLabel = item.type === 'servicio' ? 'Servicio' : 'Press-On / Producto';
+        const ctaLabel = item.type === 'servicio' ? 'Elegir & Reservar' : 'Pedir por WhatsApp';
+        const safeImg = item.image || 'https://placehold.co/600x700/1c152b/c4b5fd?text=Mich+Nail';
+
+        return `
+          <article class="editorial-card rounded-[1.65rem] overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="relative aspect-[4/4.3] w-full overflow-hidden bg-night">
+                <img src="${escapeAttr(safeImg)}"
+                     alt="${escapeAttr(item.name)}"
+                     onerror="this.onerror=null;this.src='https://placehold.co/600x700/1c152b/c4b5fd?text=Mich+Nail';"
+                     class="w-full h-full object-cover transition duration-500 hover:scale-105" />
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[10px] uppercase tracking-[0.18em] bg-obsidian/85 text-lilac border border-lilac/25 backdrop-blur-md">
+                  ${badgeLabel}
+                </span>
+              </div>
+
+              <div class="p-5 space-y-2">
+                <h3 class="font-editorial text-2xl text-white leading-snug">${escapeHtml(item.name)}</h3>
+                <p class="text-xs text-lilac/75 leading-relaxed line-clamp-2">${escapeHtml(item.desc || '')}</p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2 space-y-3">
+              <div class="flex items-center justify-between border-t border-lilac/10 pt-3">
+                <span class="text-xs uppercase tracking-wider text-lilac/60">Precio</span>
+                <span class="font-editorial text-2xl text-lilac font-semibold">${escapeHtml(item.price)}</span>
+              </div>
+
+              <button type="button" onclick="selectItemAndScroll('${item.id}')"
+                      class="w-full py-3 px-4 rounded-xl bg-obsidian hover:bg-violet-600 text-lilacsoft hover:text-white border border-lilac/25 hover:border-lilac/50 text-xs uppercase tracking-[0.16em] font-medium transition cursor-pointer">
+                ${ctaLabel}
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectItemAndScroll(itemId) {
+      selectedItemId = itemId;
+      const select = document.getElementById('booking-item-select');
+      if (select) select.value = itemId;
+      updateBookingSummary();
+      document.getElementById('agenda').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderBookingSelect() {
+      const select = document.getElementById('booking-item-select');
+      if (!state.items.some(i => i.id === selectedItemId) && state.items[0]) {
+        selectedItemId = state.items[0].id;
+      }
+      select.innerHTML = state.items.map(item => `
+        <option value="${item.id}" ${item.id === selectedItemId ? 'selected' : ''}>
+          ${escapeHtml(item.name)} (${item.type === 'servicio' ? 'Servicio' : 'Producto'}) — ${escapeHtml(item.price)}
+        </option>
+      `).join('');
+    }
+
+    function renderDays() {
+      const container = document.getElementById('days-container');
+      if (!state.schedule.some(d => d.id === selectedDayId) && state.schedule[0]) {
+        selectedDayId = state.schedule[0].id;
+      }
+
+      container.innerHTML = state.schedule.map(day => {
+        const isActive = day.id === selectedDayId;
+        return `
+          <button type="button" onclick="chooseDay('${day.id}')"
+                  class="px-3.5 py-3 rounded-2xl text-xs font-medium tracking-wide border transition cursor-pointer text-center ${
+                    isActive
+                      ? 'bg-gradient-to-br from-violet-600 to-purple-700 text-white border-lilac/50 shadow-lg shadow-violet-950/60'
+                      : 'bg-obsidian/80 text-lilac/85 border-lilac/15 hover:border-lilac/40 hover:text-white'
+                  }">
+            ${escapeHtml(day.label)}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function chooseDay(dayId) {
+      selectedDayId = dayId;
+      const dayObj = state.schedule.find(d => d.id === dayId);
+      selectedSlot = dayObj?.slots?.[0] || '';
+      renderDays();
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    function renderSlots() {
+      const container = document.getElementById('slots-container');
+      const dayObj = state.schedule.find(d => d.id === selectedDayId) || state.schedule[0];
+      const slots = dayObj?.slots || [];
+
+      if (!slots.includes(selectedSlot)) {
+        selectedSlot = slots[0] || '';
+      }
+
+      if (!slots.length) {
+        container.innerHTML = `<p class="col-span-full text-xs text-lilac/65">Sin horarios cargados para este día.</p>`;
+        return;
+      }
+
+      container.innerHTML = slots.map(slot => {
+        const isActive = slot === selectedSlot;
+        return `
+          <button type="button" onclick="chooseSlot('${escapeAttr(slot)}')"
+                  class="px-3 py-2.5 rounded-xl text-xs font-medium border transition cursor-pointer ${
+                    isActive
+                      ? 'bg-lilac text-obsidian border-white font-semibold shadow'
+                      : 'bg-obsidian/80 text-lilacsoft border-lilac/20 hover:border-lilac/50'
+                  }">
+            ${escapeHtml(slot)} hs
+          </button>
+        `;
+      }).join('');
+    }
+
+    function chooseSlot(slot) {
+      selectedSlot = slot;
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    function updateBookingSummary() {
+      const dayObj = state.schedule.find(d => d.id === selectedDayId) || state.schedule[0];
+      const itemObj = state.items.find(i => i.id === selectedItemId) || state.items[0];
+      const clientName = (document.getElementById('client-name-input')?.value || '').trim();
+
+      const dayText = dayObj ? dayObj.label : 'A coordinar';
+      const slotText = selectedSlot ? `${selectedSlot} hs` : 'A coordinar';
+      const itemText = itemObj ? itemObj.name : 'Consulta general';
+      const priceText = itemObj ? itemObj.price : '—';
+
+      document.getElementById('summary-day').textContent = dayText;
+      document.getElementById('summary-slot').textContent = slotText;
+      document.getElementById('summary-item').textContent = itemText;
+      document.getElementById('summary-price').textContent = priceText;
+
+      const saludo = clientName ? `Hola Mich! Soy ${clientName} 💜` : `Hola Mich! 💜`;
+      const message =
+        `${saludo}\n` +
+        `Me gustaría consultar / reservar:\n` +
+        `• Opción: ${itemText} (${priceText})\n` +
+        `• Día: ${dayText}\n` +
+        `• Horario: ${slotText}`;
+
+      document.getElementById('whatsapp-preview-text').textContent = message;
+      const waBtn = document.getElementById('whatsapp-booking-btn');
+      waBtn.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    // =====================================================================
+    // MODO EDICIÓN / GESTIÓN
+    // =====================================================================
+    const editorModal = document.getElementById('editor-modal');
+
+    function openEditor() {
+      if (!isAdminUnlocked()) return;
+      tempNewItemImage = '';
+      tempHeroImage = '';
+      tempFeaturedImage = '';
+      populateBrandingForm();
+      renderEditorItemsList();
+      renderEditorDaysList();
+      editorModal.classList.remove('hidden');
+      editorModal.classList.add('flex');
+    }
+
+    function closeEditor() {
+      editorModal.classList.add('hidden');
+      editorModal.classList.remove('flex');
+    }
+
+    function openEditorTab(tabName) {
+      if (!isAdminUnlocked()) return;
+      openEditor();
+      document.querySelectorAll('.editor-tab-btn').forEach(btn => {
+        const active = btn.dataset.editorTab === tabName;
+        btn.className = `editor-tab-btn px-4 py-2 rounded-xl text-xs uppercase tracking-[0.14em] cursor-pointer ${
+          active
+            ? 'bg-violet-600 text-white'
+            : 'bg-night text-lilac hover:text-white border border-lilac/20'
+        }`;
+      });
+      document.querySelectorAll('.editor-tab-panel').forEach(panel => {
+        panel.classList.toggle('hidden', panel.id !== `editor-tab-${tabName}`);
+      });
+    }
+
+    // Lectura segura de imagen desde dispositivo via FileReader
+    function readImageFile(file, callback) {
+      if (!file) return;
+      if (!file.type.startsWith('image/')) {
+        showToast('Seleccioná un archivo de imagen válido.');
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        callback(String(reader.result || ''));
+      };
+      reader.onerror = () => {
+        showToast('No se pudo leer la imagen.');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Formulario de Servicios y Productos
+    document.getElementById('item-image-file').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      readImageFile(file, (dataUrl) => {
+        tempNewItemImage = dataUrl;
+        document.getElementById('item-image-url').value = dataUrl;
+        document.getElementById('item-form-preview').src = dataUrl;
+      });
+    });
+
+    document.getElementById('item-image-url').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      tempNewItemImage = val;
+      if (val) document.getElementById('item-form-preview').src = val;
+    });
+
+    document.getElementById('item-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const editId = document.getElementById('edit-item-id').value.trim();
+      const name = document.getElementById('item-name').value.trim();
+      const type = document.getElementById('item-type').value;
+      const price = document.getElementById('item-price').value.trim();
+      const desc = document.getElementById('item-desc').value.trim();
+      const imageUrl = document.getElementById('item-image-url').value.trim() || tempNewItemImage || 'https://placehold.co/600x700/1c152b/c4b5fd?text=Mich+Nail';
+
+      if (!name || !price) return;
+
+      if (editId) {
+        const idx = state.items.findIndex(i => i.id === editId);
+        if (idx !== -1) {
+          state.items[idx] = { ...state.items[idx], name, type, price, desc, image: imageUrl };
+        }
+        saveState('Ítem actualizado correctamente');
+      } else {
+        const newItem = {
+          id: 'item-' + Date.now(),
+          name,
+          type,
+          price,
+          desc,
+          image: imageUrl
+        };
+        state.items.unshift(newItem);
+        selectedItemId = newItem.id;
+        saveState('Nuevo servicio/producto agregado');
+      }
+
+      resetItemForm();
+      renderEditorItemsList();
+      renderCatalogGrid();
+      renderBookingSelect();
+      updateBookingSummary();
+    });
+
+    function editExistingItem(id) {
+      const item = state.items.find(i => i.id === id);
+      if (!item) return;
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('item-form-title').textContent = `Editando: ${item.name}`;
+      document.getElementById('cancel-edit-item-btn').classList.remove('hidden');
+      document.getElementById('item-name').value = item.name;
+      document.getElementById('item-type').value = item.type;
+      document.getElementById('item-price').value = item.price;
+      document.getElementById('item-desc').value = item.desc || '';
+      document.getElementById('item-image-url').value = item.image || '';
+      document.getElementById('item-form-preview').src = item.image || 'https://placehold.co/120x120/1c152b/c4b5fd?text=Preview';
+    }
+
+    function deleteExistingItem(id) {
+      state.items = state.items.filter(i => i.id !== id);
+      saveState('Ítem eliminado del catálogo');
+      renderEditorItemsList();
+      renderCatalogGrid();
+      renderBookingSelect();
+      updateBookingSummary();
+    }
+
+    function resetItemForm() {
+      document.getElementById('edit-item-id').value = '';
+      document.getElementById('item-form-title').textContent = 'Agregar Nuevo Servicio o Producto';
+      document.getElementById('cancel-edit-item-btn').classList.add('hidden');
+      document.getElementById('item-form').reset();
+      tempNewItemImage = '';
+      document.getElementById('item-form-preview').src = 'https://placehold.co/120x120/1c152b/c4b5fd?text=Preview';
+    }
+
+    document.getElementById('cancel-edit-item-btn').addEventListener('click', resetItemForm);
+
+    function renderEditorItemsList() {
+      const list = document.getElementById('editor-items-list');
+      list.innerHTML = state.items.map(item => `
+        <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border border-lilac/15 bg-obsidian/80">
+          <div class="flex items-center gap-3 min-w-0">
+            <img src="${escapeAttr(item.image || 'https://placehold.co/100x100/1c152b/c4b5fd?text=Nail')}"
+                 alt="${escapeAttr(item.name)}"
+                 onerror="this.onerror=null;this.src='https://placehold.co/100x100/1c152b/c4b5fd?text=Nail';"
+                 class="w-12 h-12 rounded-xl object-cover shrink-0 border border-lilac/20" />
+            <div class="min-w-0">
+              <p class="text-sm font-medium text-white truncate">${escapeHtml(item.name)}</p>
+              <p class="text-xs text-lilac/70">${item.type === 'servicio' ? 'Servicio' : 'Producto'} · ${escapeHtml(item.price)}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" onclick="editExistingItem('${item.id}')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs bg-violet-950 hover:bg-violet-700 text-lilacsoft border border-lilac/20 cursor-pointer">
+              Editar
+            </button>
+            <button type="button" onclick="deleteExistingItem('${item.id}')"
+                    class="px-2.5 py-1.5 rounded-lg text-xs bg-rose-950/60 hover:bg-rose-700 text-rose-200 border border-rose-400/20 cursor-pointer">
+              Borrar
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Formulario Portada y Producto Estrella
+    function populateBrandingForm() {
+      const b = state.branding;
+      document.getElementById('brand-hero-badge').value = b.heroBadge || '';
+      document.getElementById('brand-hero-title').value = b.heroTitle || '';
+      document.getElementById('brand-hero-subtitle').value = b.heroSubtitle || '';
+      document.getElementById('brand-hero-img-url').value = b.heroImage || '';
+      document.getElementById('brand-feat-title').value = b.featuredTitle || '';
+      document.getElementById('brand-feat-price').value = b.featuredPrice || '';
+      document.getElementById('brand-feat-desc').value = b.featuredDesc || '';
+      document.getElementById('brand-feat-img-url').value = b.featuredImage || '';
+    }
+
+    document.getElementById('brand-hero-img-file').addEventListener('change', (e) => {
+      readImageFile(e.target.files?.[0], (url) => {
+        tempHeroImage = url;
+        document.getElementById('brand-hero-img-url').value = url;
+      });
+    });
+
+    document.getElementById('brand-feat-img-file').addEventListener('change', (e) => {
+      readImageFile(e.target.files?.[0], (url) => {
+        tempFeaturedImage = url;
+        document.getElementById('brand-feat-img-url').value = url;
+      });
+    });
+
+    document.getElementById('branding-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      state.branding = {
+        ...state.branding,
+        heroBadge: document.getElementById('brand-hero-badge').value.trim(),
+        heroTitle: document.getElementById('brand-hero-title').value.trim(),
+        heroSubtitle: document.getElementById('brand-hero-subtitle').value.trim(),
+        heroImage: document.getElementById('brand-hero-img-url').value.trim() || tempHeroImage || state.branding.heroImage,
+        featuredTitle: document.getElementById('brand-feat-title').value.trim(),
+        featuredPrice: document.getElementById('brand-feat-price').value.trim(),
+        featuredDesc: document.getElementById('brand-feat-desc').value.trim(),
+        featuredImage: document.getElementById('brand-feat-img-url').value.trim() || tempFeaturedImage || state.branding.featuredImage
+      };
+      saveState('Portada y set estrella actualizados');
+      renderBranding();
+    });
+
+    // Gestión de Días y Horarios
+    document.getElementById('add-day-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const label = document.getElementById('new-day-label').value.trim();
+      const rawSlots = document.getElementById('new-day-slots').value.trim();
+      const slots = rawSlots.split(',').map(s => s.trim()).filter(Boolean);
+      if (!label || !slots.length) return;
+
+      const newDay = {
+        id: 'day-' + Date.now(),
+        label,
+        slots
+      };
+      state.schedule.push(newDay);
+      selectedDayId = newDay.id;
+      selectedSlot = newDay.slots[0];
+
+      document.getElementById('add-day-form').reset();
+      saveState('Día y horarios agregados');
+      renderEditorDaysList();
+      renderDays();
+      renderSlots();
+      updateBookingSummary();
+    });
+
+    function updateDaySlots(dayId, rawSlotsText) {
+      const day = state.schedule.find(d => d.id === dayId);
+      if (!day) return;
+      day.slots = rawSlotsText.split(',').map(s => s.trim()).filter(Boolean);
+      saveState('Horarios actualizados');
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    function deleteDay(dayId) {
+      state.schedule = state.schedule.filter(d => d.id !== dayId);
+      if (state.schedule.length) {
+        selectedDayId = state.schedule[0].id;
+        selectedSlot = state.schedule[0].slots[0] || '';
+      } else {
+        selectedDayId = '';
+        selectedSlot = '';
+      }
+      saveState('Día eliminado de la agenda');
+      renderEditorDaysList();
+      renderDays();
+      renderSlots();
+      updateBookingSummary();
+    }
+
+    function renderEditorDaysList() {
+      const container = document.getElementById('editor-days-list');
+      container.innerHTML = state.schedule.map(day => `
+        <div class="rounded-2xl border border-lilac/15 bg-obsidian/80 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex-1 space-y-2">
+            <p class="text-sm font-semibold text-white">${escapeHtml(day.label)}</p>
+            <input type="text" value="${escapeAttr(day.slots.join(', '))}"
+                   onchange="updateDaySlots('${day.id}', this.value)"
+                   placeholder="Ej: 10:00, 12:00, 16:00"
+                   class="w-full rounded-xl bg-plum/60 border border-lilac/20 px-3 py-1.5 text-xs text-lilacsoft focus:outline-none focus:border-violet-400" />
+          </div>
+          <button type="button" onclick="deleteDay('${day.id}')"
+                  class="px-3 py-2 rounded-xl text-xs bg-rose-950/60 hover:bg-rose-700 text-rose-200 border border-rose-400/20 self-start sm:self-center cursor-pointer">
+            Eliminar día
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // Exportar / Importar / Restaurar estado
+    document.getElementById('export-json-btn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mich-nail-artist-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON descargado');
+    });
+
+    document.getElementById('import-json-input').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || '{}'));
+          state = {
+            branding: { ...DEFAULT_STATE.branding, ...(parsed.branding || {}) },
+            items: Array.isArray(parsed.items) ? parsed.items : structuredClone(DEFAULT_STATE.items),
+            schedule: Array.isArray(parsed.schedule) ? parsed.schedule : structuredClone(DEFAULT_STATE.schedule)
+          };
+          selectedDayId = state.schedule[0]?.id || '';
+          selectedSlot = state.schedule[0]?.slots?.[0] || '';
+          selectedItemId = state.items[0]?.id || '';
+          saveState('Respaldo JSON importado correctamente');
+          renderAll();
+          renderEditorItemsList();
+          renderEditorDaysList();
+          populateBrandingForm();
+        } catch (err) {
+          console.error('Error importando JSON:', err);
+          showToast('El archivo JSON no tiene un formato válido.');
+        } finally {
+          e.target.value = '';
+        }
+      };
+      reader.onerror = () => {
+        showToast('No se pudo leer el archivo JSON.');
+        e.target.value = '';
+      };
+      reader.readAsText(file);
+    });
+
+    let resetConfirmPending = false;
+    let resetConfirmTimer = null;
+
+    document.getElementById('reset-default-btn').addEventListener('click', () => {
+      const btn = document.getElementById('reset-default-btn');
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        btn.textContent = 'Confirmar restablecer';
+        btn.classList.add('bg-rose-900', 'text-white');
+        showToast('Tocá de nuevo "Confirmar restablecer" para volver a los datos de fábrica.');
+        clearTimeout(resetConfirmTimer);
+        resetConfirmTimer = setTimeout(() => {
+          resetConfirmPending = false;
+          btn.textContent = 'Restablecer datos de fábrica';
+          btn.classList.remove('bg-rose-900', 'text-white');
+        }, 4500);
+        return;
+      }
+
+      resetConfirmPending = false;
+      clearTimeout(resetConfirmTimer);
+      btn.textContent = 'Restablecer datos de fábrica';
+      btn.classList.remove('bg-rose-900', 'text-white');
+
+      state = structuredClone(DEFAULT_STATE);
+      selectedDayId = state.schedule[0]?.id || '';
+      selectedSlot = state.schedule[0]?.slots?.[0] || '';
+      selectedItemId = state.items[0]?.id || '';
+      saveState('Se restablecieron los datos de fábrica');
+      renderAll();
+      renderEditorItemsList();
+      renderEditorDaysList();
+      populateBrandingForm();
+    });
+
+    // Listeners globales
+    document.getElementById('open-editor-btn').addEventListener('click', openEditor);
+    document.getElementById('close-editor-btn').addEventListener('click', closeEditor);
+    document.getElementById('lock-admin-btn').addEventListener('click', lockAdminMode);
+    editorModal.addEventListener('click', (e) => {
+      if (e.target === editorModal) closeEditor();
+    });
+
+    // Atajos secretos para activar Modo Dueña desde cualquier dispositivo:
+    // 1) Entrar con ?admin=mich en la URL
+    // 2) Tocar 5 veces seguidas el logo "MICH NAIL ARTIST"
+    // 3) Presionar Ctrl + Shift + E en teclado
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.getElementById('brand-logo-trigger').addEventListener('click', (e) => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 1800);
+      if (logoTapCount >= 5) {
+        e.preventDefault();
+        logoTapCount = 0;
+        unlockAdminMode();
+        openEditor();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        unlockAdminMode();
+        openEditor();
+      }
+    });
+
+    document.querySelectorAll('.editor-tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => openEditorTab(btn.dataset.editorTab));
+    });
+
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          const active = b.dataset.filter === activeFilter;
+          b.className = `filter-btn px-4 py-2 rounded-full text-xs uppercase tracking-[0.16em] border transition cursor-pointer ${
+            active
+              ? 'bg-violet-600 text-white border-lilac/30'
+              : 'bg-night text-lilac border-lilac/20 hover:border-lilac/50'
+          }`;
+        });
+        renderCatalogGrid();
+      });
+    });
+
+    document.getElementById('booking-item-select').addEventListener('change', (e) => {
+      selectedItemId = e.target.value;
+      updateBookingSummary();
+    });
+
+    document.getElementById('client-name-input').addEventListener('input', updateBookingSummary);
+
+    // Utilidades de escape HTML / atributos
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // Inicialización al cargar
+    window.addEventListener('DOMContentLoaded', () => {
+      applyAdminVisibility(isAdminUnlocked());
+      renderAll();
+    });
+  </script>
+</body>
+</html>
