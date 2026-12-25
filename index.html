@@ -89,6 +89,282 @@
       box-shadow: 0 18px 40px -15px rgba(124, 58, 237, 0.32);
     }
 
+    /* ====== ESTILOS: COLOR COLLECTION (CARTA DE COLORES) ====== */
+    .color-collection-section {
+      background-color: #0B0910;
+      padding: 64px 20px;
+      width: 100%;
+      box-sizing: border-box;
+      border-top: 1px solid rgba(196, 181, 253, 0.16);
+      border-bottom: 1px solid rgba(196, 181, 253, 0.16);
+    }
+
+    .color-collection-container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .color-collection-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .color-collection-title {
+      font-size: clamp(2rem, 4.2vw, 2.9rem);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: #FFFFFF;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+    }
+
+    .color-collection-subtitle {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #C4B5FD;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+    }
+
+    .color-collection-tagline {
+      font-size: 1.05rem;
+      color: rgba(237, 233, 254, 0.8);
+      margin: 0;
+    }
+
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 420px) {
+      .color-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .color-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .color-grid {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .color-card {
+      background-color: #FFFFFF;
+      border-radius: 16px;
+      padding: 10px 10px 14px 10px;
+      box-shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
+      border: 1px solid rgba(153, 91, 210, 0.16);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .color-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(124, 58, 237, 0.18);
+      border-color: rgba(153, 91, 210, 0.45);
+    }
+
+    .color-swatch {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 11px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-sizing: border-box;
+    }
+
+    /* Efecto metalizado / cromado */
+    .color-swatch.efecto-metalizado {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-swatch.efecto-metalizado::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.65) 0%,
+        rgba(255, 255, 255, 0.08) 32%,
+        rgba(0, 0, 0, 0.25) 52%,
+        rgba(255, 255, 255, 0.55) 75%,
+        rgba(0, 0, 0, 0.15) 100%
+      );
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+
+    /* Glitters pequeños sobre el color base */
+    .color-swatch.efecto-glitter {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .color-swatch.efecto-glitter::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(circle, rgba(255, 70, 190, 0.95) 0 0.45px, transparent 0.9px),
+        radial-gradient(circle, rgba(255, 130, 215, 0.85) 0 0.4px, transparent 0.85px),
+        radial-gradient(circle, rgba(255, 255, 255, 0.88) 0 0.32px, transparent 0.7px),
+        radial-gradient(circle, rgba(160, 0, 95, 0.7) 0 0.5px, transparent 1px),
+        linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, transparent 45%, rgba(255, 120, 210, 0.18) 100%);
+      background-size: 7px 7px, 11px 11px, 13px 13px, 9px 9px, 100% 100%;
+      background-position: 0 0, 4px 6px, 8px 2px, 3px 4px, 0 0;
+    }
+
+    .color-info {
+      padding: 0 2px;
+      text-align: left;
+    }
+
+    .color-number {
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: #14101C;
+      margin: 0 0 2px 0;
+      line-height: 1.2;
+    }
+
+    .color-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: #4B4458;
+      margin: 0;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+
+    /* ====== PANEL LATERAL DESPLEGABLE: PREGUNTAS FRECUENTES (FAQ SIDEBAR) ====== */
+    .faq-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: rgba(5, 3, 10, 0.72);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .faq-overlay.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .faq-sidebar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      z-index: 60;
+      height: 100dvh;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, #161024 0%, #0B0910 100%);
+      border-left: 1px solid rgba(196, 181, 253, 0.25);
+      box-shadow: -20px 0 50px rgba(0, 0, 0, 0.65);
+      transform: translateX(100%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-sizing: border-box;
+    }
+
+    .faq-sidebar.is-open {
+      transform: translateX(0);
+    }
+
+    .faq-item {
+      border: 1px solid rgba(196, 181, 253, 0.16);
+      background-color: rgba(28, 21, 43, 0.55);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: border-color 0.25s ease, background-color 0.25s ease;
+    }
+
+    .faq-item.is-active {
+      border-color: rgba(196, 181, 253, 0.45);
+      background-color: rgba(46, 30, 74, 0.65);
+    }
+
+    .faq-trigger {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 18px;
+      text-align: left;
+      color: #F5F3FF;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.35;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: #C4B5FD;
+      border: 1px solid rgba(196, 181, 253, 0.25);
+      transition: transform 0.28s ease, background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .faq-item.is-active .faq-icon {
+      transform: rotate(45deg);
+      background-color: #7C3AED;
+      color: #FFFFFF;
+      border-color: #7C3AED;
+    }
+
+    .faq-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .faq-item.is-active .faq-content {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-content-inner {
+      overflow: hidden;
+    }
+
+    .faq-answer {
+      padding: 0 18px 16px 18px;
+      font-size: 0.87rem;
+      line-height: 1.55;
+      color: rgba(237, 233, 254, 0.82);
+      font-weight: 300;
+    }
+
     /* Scrollbar elegante */
     ::-webkit-scrollbar {
       width: 8px;
@@ -119,8 +395,13 @@
       <!-- Enlaces izquierdos -->
       <nav class="hidden md:flex items-center gap-6 text-xs uppercase tracking-[0.18em] text-lilac/80">
         <a href="#catalogo" class="hover:text-white transition">Servicios &amp; Sets</a>
+        <a href="#color-collection" class="hover:text-white transition">Colores</a>
         <a href="#agenda" class="hover:text-white transition">Agenda</a>
         <a href="#destacado" class="hover:text-white transition">Destacado</a>
+        <button type="button" data-faq-toggle aria-expanded="false" aria-controls="faq-sidebar"
+                class="hover:text-white transition uppercase tracking-[0.18em] cursor-pointer">
+          Preguntas frecuentes
+        </button>
       </nav>
 
       <!-- Logo / Marca central -->
@@ -133,7 +414,7 @@
         </span>
       </a>
 
-      <!-- Acciones derechas: Redes + Botón Modo Edición -->
+      <!-- Acciones derechas: Redes + FAQ Móvil + Botón Modo Edición -->
       <div class="flex items-center gap-2 sm:gap-3">
         <!-- Instagram -->
         <a id="nav-ig-link" href="https://www.instagram.com/mich.nailartist?utm_source=ig_web_button_share_sheet&lqvp=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer"
@@ -152,6 +433,12 @@
             <path d="M22.675 0h-21.35c-.732 0-1.325.593-1.325 1.325v21.351c0 .731.593 1.324 1.325 1.324h11.495v-9.294h-3.128v-3.622h3.128v-2.671c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12v9.293h6.116c.73 0 1.323-.593 1.323-1.325v-21.35c0-.732-.593-1.325-1.325-1.325z"/>
           </svg>
         </a>
+
+        <!-- Acceso rápido a FAQ en celulares -->
+        <button type="button" data-faq-toggle aria-expanded="false" aria-controls="faq-sidebar"
+                class="md:hidden px-3 py-2 rounded-full border border-lilac/25 bg-night/80 text-[10px] uppercase tracking-[0.14em] text-lilac hover:text-white hover:border-violet-400 transition cursor-pointer">
+          FAQ
+        </button>
 
         <!-- Botón Modo Edición / Gestionar (solo visible en modo dueña) -->
         <button id="open-editor-btn" type="button"
@@ -231,7 +518,7 @@
           <div class="relative rounded-[2rem] overflow-hidden border border-lilac/25 bg-plum shadow-2xl shadow-violet-950/60 aspect-[4/4.3] sm:aspect-[4/4]">
             <img id="hero-image"
                  src="https://i.pinimg.com/736x/5a/e6/42/5ae64265ee7f71b735c43a38f2fa97b6.jpg"
-                  alt="Manicuría Mich Nail Artist"
+                 alt="Manicuría Mich Nail Artist"
                  onerror="this.onerror=null;this.src='https://placehold.co/900x900/1c152b/c4b5fd?text=Mich+Nail+Artist';"
                  class="w-full h-full object-cover object-center" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#0B0910] via-transparent to-violet-950/20"></div>
@@ -315,6 +602,20 @@
     <!-- Grilla en 4 columnas (1 en móvil, 2 en tablet, 4 en desktop) -->
     <div id="catalog-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <!-- Renderizado dinámico por JS -->
+    </div>
+  </section>
+
+  <!-- ====== NUEVA SECCIÓN: COLOR COLLECTION (CARTA DE COLORES) ====== -->
+  <section id="color-collection" class="color-collection-section">
+    <div class="color-collection-container">
+      <div class="color-collection-header">
+        <h2 class="color-collection-title">COLORES DISPONIBLES</h2>
+        <p class="color-collection-subtitle">MICH NAIL ARTIST &bull; PALETA DE COLORES</p>
+        <p class="color-collection-tagline">Estos colores son aproximados, ver historias destacadas para ver mejor los colores &#9825;</p>
+      </div>
+
+      <!-- Grilla automática: se genera sola desde la lista `colores` en JavaScript -->
+      <div id="color-grid" class="color-grid"></div>
     </div>
   </section>
 
@@ -516,24 +817,24 @@
         </div>
 
         <div class="flex items-center gap-2">
-        <button type="button" id="export-json-btn"
-                class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer">
-          Exportar JSON
-        </button>
-        <label class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer">
-          Importar JSON
-          <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
-        </label>
-        <button type="button" id="reset-default-btn"
-                class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-rose-950/60 border border-rose-400/25 text-rose-200 transition cursor-pointer">
-          Restablecer datos de fábrica
-        </button>
-        <button type="button" id="lock-admin-btn"
-                class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer"
-                title="Ocultar controles de edición">
-          Salir de modo dueña
-        </button>
-        <button type="button" id="close-editor-btn"
+          <button type="button" id="export-json-btn"
+                  class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer">
+            Exportar JSON
+          </button>
+          <label class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer">
+            Importar JSON
+            <input id="import-json-input" type="file" accept=".json,application/json" class="hidden" />
+          </label>
+          <button type="button" id="reset-default-btn"
+                  class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-rose-950/60 border border-rose-400/25 text-rose-200 transition cursor-pointer">
+            Restablecer datos de fábrica
+          </button>
+          <button type="button" id="lock-admin-btn"
+                  class="px-3 py-2 rounded-xl text-xs bg-night hover:bg-violet-950 border border-lilac/25 text-lilac transition cursor-pointer"
+                  title="Ocultar controles de edición">
+            Salir de modo dueña
+          </button>
+          <button type="button" id="close-editor-btn"
                   class="p-2 rounded-xl bg-obsidian hover:bg-violet-600 text-lilac hover:text-white border border-lilac/25 transition cursor-pointer"
                   aria-label="Cerrar panel de edición">
             ✕
@@ -747,6 +1048,107 @@
   </div>
 
   <!-- ===================================================================== -->
+  <!-- PANEL LATERAL DESPLEGABLE: PREGUNTAS FRECUENTES (FAQ SIDEBAR)         -->
+  <!-- ===================================================================== -->
+  <div id="faq-overlay" class="faq-overlay" aria-hidden="true"></div>
+
+  <aside id="faq-sidebar" class="faq-sidebar" role="dialog" aria-modal="true" aria-labelledby="faq-sidebar-title" aria-hidden="true">
+    <!-- Encabezado -->
+    <div class="flex items-center justify-between gap-3 px-6 py-5 border-b border-lilac/15 bg-[#1C152B]/70">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.24em] text-lilac/80">Info útil antes de tu turno</p>
+        <h2 id="faq-sidebar-title" class="font-editorial text-3xl text-white leading-none mt-1">Preguntas frecuentes</h2>
+      </div>
+      <button id="faq-close-btn" type="button" aria-label="Cerrar preguntas frecuentes"
+              class="p-2.5 rounded-full bg-obsidian/90 hover:bg-violet-600 text-lilac hover:text-white border border-lilac/25 transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Lista de preguntas (acordeón) -->
+    <div class="flex-1 overflow-y-auto px-5 py-6 space-y-3" id="faq-accordion">
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span>¿Cuánto duran las uñas?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-content-inner">
+            <p class="faq-answer">Dependiendo el servicio, de 15 a 21 días.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span>¿Cómo preparo mis manos antes del turno?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-content-inner">
+            <p class="faq-answer">Usa protector solar y revisa que debajo de las uñas esté bien limpio.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span>¿Cómo reservo?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-content-inner">
+            <p class="faq-answer">Por WhatsApp, detallando qué servicio, largo, forma y diseño querés.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span>¿Qué métodos de pago aceptás?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-content-inner">
+            <p class="faq-answer">Efectivo (10% OFF por tiempo limitado) y transferencia.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span>¿Pedís seña?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-content-inner">
+            <p class="faq-answer">Dependiendo el servicio, se pide una seña de $3000 y el resto se abona el día del turno.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item">
+        <button type="button" class="faq-trigger" aria-expanded="false">
+          <span>¿Dónde estás ubicada?</span>
+          <span class="faq-icon" aria-hidden="true">+</span>
+        </button>
+        <div class="faq-content">
+          <div class="faq-content-inner">
+            <p class="faq-answer">En Bernal Este. La dirección exacta se envía por privado.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pie discreto del panel -->
+    <div class="px-6 py-4 border-t border-lilac/15 bg-obsidian/90 text-center">
+      <p class="text-[11px] text-lilac/65">¿Tenés otra duda? Escribime por WhatsApp &#9825;</p>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
   <!-- LÓGICA DE APLICACIÓN (ESTADO, PERSISTENCIA, AGENDA, WHATSAPP, EDITOR) -->
   <!-- ===================================================================== -->
   <script>
@@ -756,13 +1158,66 @@
     const ADMIN_SECRET = 'mich';
     const ADMIN_SESSION_KEY = 'mich_nail_admin_unlocked';
 
+    // ====== CARTA DE COLORES (FÁCIL DE EDITAR) ======
+    // Para agregar un esmalte nuevo: copiá un bloque { numero, nombre, color }, pegalo abajo y cambiá los 3 datos.
+    // Para eliminar un esmalte: borrá su bloque { ... }, completo.
+    // Efectos opcionales: efecto: "glitter" o efecto: "metalizado".
+    const colores = [
+      { numero: "001", nombre: "Vino Oscuro", color: "#3d0000" },
+      { numero: "002", nombre: "Bordó Clásico", color: "#7a0000" },
+      { numero: "003", nombre: "Rojo Carmesí", color: "#AB0000" },
+      { numero: "004", nombre: "Azul Noche", color: "#010A57" },
+      { numero: "005", nombre: "Azul Cobalto", color: "#1245A1" },
+      { numero: "006", nombre: "Frambuesa Intenso", color: "#AD114A" },
+      { numero: "007", nombre: "Turquesa", color: "#21E8ED" },
+      { numero: "008", nombre: "Café Expreso", color: "#402606" },
+      { numero: "009", nombre: "Lila Pastel", color: "#DEB5FF" },
+      { numero: "010", nombre: "Uva", color: "#662370" },
+      { numero: "011", nombre: "Rosa Milky", color: "#F5E9F2" },
+      { numero: "012", nombre: "Rosa Bebé", color: "#EBB5D5" },
+      { numero: "013", nombre: "Naranja", color: "#F23C0F" },
+      { numero: "014", nombre: "Canela", color: "#B36F37" },
+      { numero: "015", nombre: "Coral Rosado", color: "#ED5170" },
+      { numero: "016", nombre: "Fucsia Glitter", color: "#C70276", efecto: "glitter" },
+      { numero: "017", nombre: "Verde Salvia", color: "#809E82" },
+      { numero: "018", nombre: "Nude Crema", color: "#F2E9DF" },
+      { numero: "019", nombre: "Amarillo", color: "#F7DD1B" },
+      { numero: "020", nombre: "Blanco", color: "#FFFFFF" },
+      { numero: "021", nombre: "Negro", color: "#000000" },
+      { numero: "022", nombre: "Gris", color: "#ABB0AE" },
+      { numero: "023", nombre: "Violeta glitter", color: "#8E25FF", efecto: "glitter" },
+      { numero: "024", nombre: "Violeta metalizado", color: "#A308C9", efecto: "metalizado" },
+      { numero: "025", nombre: "Rojo metalizado", color: "#BD0202", efecto: "metalizado" },
+      { numero: "026", nombre: "Dorado metalizado", color: "#ECDA74", efecto: "metalizado" },
+      { numero: "027", nombre: "Efecto espejo", color: "#9F9FA9", efecto: "metalizado" }
+    ];
+
+    function renderColorCollection() {
+      const grid = document.getElementById('color-grid');
+      if (!grid) return;
+
+      grid.innerHTML = colores
+        .map((esmalte) => {
+          const claseEfecto = esmalte.efecto ? ` efecto-${esmalte.efecto}` : '';
+          return `
+            <article class="color-card">
+              <div class="color-swatch${claseEfecto}" style="background-color: ${escapeAttr(esmalte.color)};" aria-label="${escapeAttr(esmalte.nombre)}"></div>
+              <div class="color-info">
+                <span class="color-number">${escapeHtml(esmalte.numero)}</span>
+                <span class="color-name">${escapeHtml(esmalte.nombre)}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+    }
+
     // Control de acceso al modo edición (oculto para clientas)
     function isAdminUnlocked() {
       try {
         const params = new URLSearchParams(window.location.search);
         if (params.get(ADMIN_KEY_PARAM) === ADMIN_SECRET) {
           localStorage.setItem(ADMIN_SESSION_KEY, '1');
-          // Limpia el parámetro de la barra de direcciones para no compartirlo por error
           const cleanUrl = window.location.pathname + window.location.hash;
           window.history.replaceState({}, '', cleanUrl);
           return true;
@@ -927,7 +1382,7 @@
         return structuredClone(DEFAULT_STATE);
       }
     }
- 
+
     function saveState(toastMsg = 'Cambios guardados automáticamente') {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
@@ -953,6 +1408,7 @@
     function renderAll() {
       renderBranding();
       renderCatalogGrid();
+      renderColorCollection();
       renderBookingSelect();
       renderDays();
       renderSlots();
@@ -1186,7 +1642,6 @@
       });
     }
 
-    // Lectura segura de imagen desde dispositivo via FileReader
     function readImageFile(file, callback) {
       if (!file) return;
       if (!file.type.startsWith('image/')) {
@@ -1203,7 +1658,6 @@
       reader.readAsDataURL(file);
     }
 
-    // Formulario de Servicios y Productos
     document.getElementById('item-image-file').addEventListener('change', (e) => {
       const file = e.target.files?.[0];
       readImageFile(file, (dataUrl) => {
@@ -1319,7 +1773,6 @@
       `).join('');
     }
 
-    // Formulario Portada y Producto Estrella
     function populateBrandingForm() {
       const b = state.branding;
       document.getElementById('brand-hero-badge').value = b.heroBadge || '';
@@ -1363,7 +1816,6 @@
       renderBranding();
     });
 
-    // Gestión de Días y Horarios
     document.getElementById('add-day-form').addEventListener('submit', (e) => {
       e.preventDefault();
       const label = document.getElementById('new-day-label').value.trim();
@@ -1432,7 +1884,6 @@
       `).join('');
     }
 
-    // Exportar / Importar / Restaurar estado
     document.getElementById('export-json-btn').addEventListener('click', () => {
       const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -1513,7 +1964,6 @@
       populateBrandingForm();
     });
 
-    // Listeners globales
     document.getElementById('open-editor-btn').addEventListener('click', openEditor);
     document.getElementById('close-editor-btn').addEventListener('click', closeEditor);
     document.getElementById('lock-admin-btn').addEventListener('click', lockAdminMode);
@@ -1521,10 +1971,6 @@
       if (e.target === editorModal) closeEditor();
     });
 
-    // Atajos secretos para activar Modo Dueña desde cualquier dispositivo:
-    // 1) Entrar con ?admin=mich en la URL
-    // 2) Tocar 5 veces seguidas el logo "MICH NAIL ARTIST"
-    // 3) Presionar Ctrl + Shift + E en teclado
     let logoTapCount = 0;
     let logoTapTimer = null;
     document.getElementById('brand-logo-trigger').addEventListener('click', (e) => {
@@ -1573,7 +2019,66 @@
 
     document.getElementById('client-name-input').addEventListener('input', updateBookingSummary);
 
-    // Utilidades de escape HTML / atributos
+    // ====== PANEL LATERAL DESPLEGABLE: PREGUNTAS FRECUENTES (FAQ SIDEBAR) ======
+    (function initFaqSidebar() {
+      const sidebar = document.getElementById('faq-sidebar');
+      const overlay = document.getElementById('faq-overlay');
+      const closeBtn = document.getElementById('faq-close-btn');
+      const toggleButtons = document.querySelectorAll('[data-faq-toggle]');
+      const faqItems = document.querySelectorAll('#faq-accordion .faq-item');
+
+      if (!sidebar || !overlay) return;
+
+      function setFaqOpen(open) {
+        sidebar.classList.toggle('is-open', open);
+        overlay.classList.toggle('is-open', open);
+        sidebar.setAttribute('aria-hidden', String(!open));
+        overlay.setAttribute('aria-hidden', String(!open));
+        toggleButtons.forEach((btn) => btn.setAttribute('aria-expanded', String(open)));
+        document.body.style.overflow = open ? 'hidden' : '';
+      }
+
+      toggleButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const isOpen = sidebar.classList.contains('is-open');
+          setFaqOpen(!isOpen);
+        });
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener('click', () => setFaqOpen(false));
+      }
+
+      overlay.addEventListener('click', () => setFaqOpen(false));
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && sidebar.classList.contains('is-open')) {
+          setFaqOpen(false);
+        }
+      });
+
+      // Acordeón: solo una pregunta abierta a la vez
+      faqItems.forEach((item) => {
+        const trigger = item.querySelector('.faq-trigger');
+        if (!trigger) return;
+
+        trigger.addEventListener('click', () => {
+          const isActive = item.classList.contains('is-active');
+
+          faqItems.forEach((other) => {
+            other.classList.remove('is-active');
+            const otherTrigger = other.querySelector('.faq-trigger');
+            if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+          });
+
+          if (!isActive) {
+            item.classList.add('is-active');
+            trigger.setAttribute('aria-expanded', 'true');
+          }
+        });
+      });
+    })();
+
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -1591,7 +2096,6 @@
         .replace(/>/g, '&gt;');
     }
 
-    // Inicialización al cargar
     window.addEventListener('DOMContentLoaded', () => {
       applyAdminVisibility(isAdminUnlocked());
       renderAll();
